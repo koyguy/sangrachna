@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://koyguy.github.io/sangrachna/v4/sitemap.xml
