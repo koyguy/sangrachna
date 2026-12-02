@@ -397,3 +397,13 @@ ul,ol{margin:0;padding:0;list-style:none}
 .sanctuary-cols.one{grid-template-columns:1fr;max-width:420px}
 @media (max-width:1024px){.steps{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* WhatsApp: floating button + contact/footer links */
+.wa-text{display:inline-flex;align-items:center;gap:.45em}
+.wa-float{position:fixed;z-index:40;right:calc(1.1rem + env(safe-area-inset-right,0px));bottom:calc(1.1rem + env(safe-area-inset-bottom,0px));width:3.25rem;height:3.25rem;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:var(--ochre-light);box-shadow:0 8px 28px -10px rgba(20,22,43,.55);text-decoration:none;border:1px solid rgba(226,178,106,.45);transition:background .35s var(--ease),color .35s var(--ease),transform .35s var(--ease)}
+.wa-float svg{width:1.45rem;height:1.45rem;display:block}
+.wa-float:hover{background:var(--indigo-2);color:var(--paper)}
+.wa-float:active{transform:translateY(1px)}
+.wa-float:focus-visible{outline:2px solid var(--ochre);outline-offset:3px}
+.wa-float[hidden], [data-whatsapp-wrap][hidden]{display:none!important}
+@media (max-width:520px){.wa-float{width:3rem;height:3rem}}

@@ -3,8 +3,26 @@
   root.classList.add('js');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Config: replace with the real address before launch.
-  const CONTACT_EMAIL = 'hello@sangrachna.com';
+  const CONTACT_EMAIL = 'buildwithsangrachna@gmail.com';
+  // Digits only, with country code, no +. Leave empty to hide WhatsApp until a Sangrachna number is set.
+  const WHATSAPP_NUMBER = '';
+  const WHATSAPP_PREFILL = "Hi Sangrachna, I'd like to talk about a project.";
+
+  const waUrl = WHATSAPP_NUMBER
+    ? `https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, '')}?text=${encodeURIComponent(WHATSAPP_PREFILL)}`
+    : '';
+  d.querySelectorAll('[data-whatsapp]').forEach((el) => {
+    if (!waUrl) {
+      el.removeAttribute('href');
+      const wrap = el.closest('[data-whatsapp-wrap]') || el;
+      wrap.hidden = true;
+      return;
+    }
+    el.href = waUrl;
+    el.hidden = false;
+    const wrap = el.closest('[data-whatsapp-wrap]');
+    if (wrap) wrap.hidden = false;
+  });
 
   // Header state
   const header = d.querySelector('[data-header]');
