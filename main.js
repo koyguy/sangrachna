@@ -4,8 +4,8 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const CONTACT_EMAIL = 'buildwithsangrachna@gmail.com';
-  // Digits only, with country code, no +. Leave empty to hide WhatsApp until a Sangrachna number is set.
-  const WHATSAPP_NUMBER = '';
+  // Digits only, with country code, no +. Leave empty to hide all [data-whatsapp] elements.
+  const WHATSAPP_NUMBER = '919730013876';
   const WHATSAPP_PREFILL = "Hi Sangrachna, I'd like to talk about a project.";
 
   const waUrl = WHATSAPP_NUMBER
