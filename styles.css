@@ -121,6 +121,23 @@ ul,ol{margin:0;padding:0;list-style:none}
 .statement em{color:var(--clay)}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,44px);color:var(--muted)}
 
+
+/* Hero ethics row */
+.hero-ethics{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin:1.6rem 0 0;padding:0;opacity:0;animation:fadeUp 1.2s .8s var(--ease) forwards;list-style:none}
+.hero-ethics li{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(1.05rem,1.4vw,1.25rem);color:var(--ochre-light);letter-spacing:.01em}
+.hero-ethics li + li{position:relative}
+.hero-ethics li + li::before{content:"";position:absolute;left:-1rem;top:50%;width:5px;height:5px;border:1px solid currentColor;transform:translateY(-50%) rotate(45deg);opacity:.7}
+
+/* Three pillars */
+.pillars{background:var(--sand)}
+.pillar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px);list-style:none;margin:0;padding:0}
+.pillar{background:var(--paper);border-radius:6px;padding:clamp(28px,3vw,44px);display:flex;flex-direction:column;border:1px solid var(--line)}
+.pillar-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.8rem}
+.pillar-num{font-family:var(--serif);font-size:1.05rem;color:var(--ochre-deep)}
+.pillar-art{width:56px;height:56px;color:var(--indigo)}
+.pillar h3{font-size:clamp(1.8rem,2.6vw,2.5rem);margin-bottom:1rem}
+.pillar p{color:var(--muted);margin:0;max-width:42ch}
+
 /* Dual */
 .dual{background:var(--sand);position:relative}
 .dual-grid{display:grid;grid-template-columns:1fr 120px 1fr;align-items:stretch}
@@ -154,6 +171,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .serve-kicker{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ochre-deep);margin-bottom:.8rem}
 .serve-card h3{font-size:clamp(1.8rem,2.8vw,2.6rem);margin-bottom:1rem}
 .serve-card p:last-child{color:var(--muted);max-width:48ch}
+.work-grid{margin-top:clamp(56px,8vw,110px)}
 .partners{margin-top:clamp(56px,7vw,96px);display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem;padding-top:2rem;border-top:1px solid var(--line)}
 .partners-label{margin:0;font-family:var(--serif);font-style:italic;color:var(--muted)}
 .partners ul{display:flex;flex-wrap:wrap;gap:.6rem}
@@ -316,6 +334,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 @media (max-width: 1024px){
   .tiers{grid-template-columns:1fr;max-width:640px}
   .ethic-cards{grid-template-columns:1fr}
+  .pillar-grid{grid-template-columns:1fr;max-width:640px}
   .domains-layout{grid-template-columns:1fr}
   .wheel-wrap{position:relative;top:0;max-width:340px;margin-inline:auto}
 }
@@ -361,9 +380,20 @@ ul,ol{margin:0;padding:0;list-style:none}
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
   html{scroll-behavior:auto}
   .hero-media img{transform:none}
-  .hero-title .line>span,.hero-lede,.hero-actions,.hero-deva{transform:none;opacity:1;animation:none}
+  .hero-title .line>span,.hero-lede,.hero-actions,.hero-ethics,.hero-deva{transform:none;opacity:1;animation:none}
   .js .reveal{opacity:1;transform:none}
   .marquee-track{animation:none}
   .band img{animation:none}
   .axis-path{stroke-dashoffset:0;animation:none}
 }
+
+/* What sets us apart */
+.beyond{background:var(--paper)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,28px);list-style:none;margin:0;padding:0}
+.step{border-top:1px solid var(--ink);padding-top:1.6rem}
+.step-num{display:block;font-family:var(--serif);font-size:1.05rem;color:var(--ochre-deep);margin-bottom:1.4rem}
+.step h3{font-size:clamp(1.4rem,1.9vw,1.8rem);margin-bottom:.9rem}
+.step p{color:var(--muted);margin:0;max-width:34ch}
+.sanctuary-cols.one{grid-template-columns:1fr;max-width:420px}
+@media (max-width:1024px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
