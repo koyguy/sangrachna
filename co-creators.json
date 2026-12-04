@@ -1,0 +1,110 @@
+{
+  "people": [
+    {
+      "id": "zora-thind",
+      "name": "Zora Thind",
+      "org": "Earth Harmony Design",
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/earth_harmony_design"
+        }
+      ]
+    },
+    {
+      "id": "deeksha-thind",
+      "name": "Deeksha Thind",
+      "role": "Architect",
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://www.deekshathind.com/"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/deekshathind"
+        }
+      ]
+    },
+    {
+      "id": "fazal-and-co",
+      "name": "Fazal and co",
+      "org": "Grass Leela",
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/grassleela"
+        }
+      ]
+    },
+    {
+      "id": "kiri-and-co",
+      "name": "Kiri and co",
+      "org": "Ananas Permaculture",
+      "location": "Bangalore",
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/ananas.permaculture"
+        }
+      ]
+    },
+    {
+      "id": "kumaranna-and-appu",
+      "name": "Kumaranna and Appu",
+      "org": "Vruksha Permaculture",
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/vruksha_permaculture"
+        }
+      ]
+    },
+    {
+      "id": "malvika-solanki",
+      "name": "Malvika Solanki",
+      "org": "Open Shell Farms",
+      "links": []
+    },
+    {
+      "id": "shagun",
+      "name": "Shagun",
+      "org": "Geeli Mitti",
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/geelimitti"
+        }
+      ]
+    },
+    {
+      "id": "manasvini",
+      "name": "Manasvini",
+      "location": "Bombay",
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/manasvini_29"
+        }
+      ]
+    }
+  ],
+  "mentors": [
+    {
+      "id": "narsanna-and-padma",
+      "name": "Narsanna and Padma ma'am",
+      "org": "Aranya Agricultural Alternatives",
+      "links": []
+    }
+  ],
+  "resources": [
+    {
+      "label": "permacultureindia.org",
+      "url": "https://permacultureindia.org/"
+    },
+    {
+      "label": "i-permaculture.org",
+      "url": "http://i-permaculture.org/"
+    }
+  ]
+}

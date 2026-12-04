@@ -47,6 +47,52 @@
   list.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && list.classList.contains('open')) { setMenu(false); toggle.focus(); } });
 
+
+  // Co-creators: render from the in-page JSON (kept in sync with co-creators.json)
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safeHref = (url) => /^(https?:)\/\//i.test(url) ? url : '';
+  const renderLinks = (links = []) => {
+    const items = links.map((l) => {
+      const href = safeHref(l.url || '');
+      if (!href) return '';
+      return `<li><a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(l.label || href)}</a></li>`;
+    }).filter(Boolean).join('');
+    return items ? `<ul class="creator-links">${items}</ul>` : '';
+  };
+  const renderCard = (p, heading) => {
+    const meta = [p.role, p.location].filter(Boolean).join(' · ');
+    return `<${heading} class="creator-card reveal" data-creator-id="${esc(p.id || '')}">
+      <h3>${esc(p.name)}</h3>
+      ${p.org ? `<p class="creator-org">${esc(p.org)}</p>` : ''}
+      ${meta ? `<p class="creator-meta">${esc(meta)}</p>` : ''}
+      ${renderLinks(p.links)}
+    </${heading}>`;
+  };
+  const mount = d.querySelector('[data-co-creators]');
+  const dataEl = d.getElementById('co-creators-data');
+  if (mount && dataEl) {
+    try {
+      const data = JSON.parse(dataEl.textContent);
+      const people = (data.people || []).map((p) => renderCard(p, 'article')).join('');
+      const mentors = (data.mentors || []).map((p) => renderCard(p, 'article').replace('creator-card', 'creator-card mentor-card').replace('<h3>', '<h4>').replace('</h3>', '</h4>')).join('');
+      const resources = (data.resources || []).map((r) => {
+        const href = safeHref(r.url || '');
+        return href ? `<li><a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(r.label || href)}</a></li>` : '';
+      }).join('');
+      mount.innerHTML = `
+        <div class="creator-grid">${people}</div>
+        ${mentors || resources ? `<div class="mentor-block">
+          <h3>Mentors and teachers</h3>
+          <div class="mentor-row">${mentors}</div>
+          ${resources ? `<p class="network-intro">Two sites in the wider network, shared with us as resources rather than as anyone’s own page.</p>
+          <ul class="network-links">${resources}</ul>` : ''}
+        </div>` : ''}
+      `;
+    } catch (err) {
+      mount.innerHTML = '<p class="lede">The co-creators list could not be shown just now.</p>';
+    }
+  }
+
   // Reveal on scroll (staggered within a parent)
   const els = d.querySelectorAll('.reveal');
   if (reduce || !('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('in')); }
